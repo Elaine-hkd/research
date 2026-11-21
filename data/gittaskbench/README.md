@@ -151,15 +151,18 @@ python verifier/<ID>/test_script.py \
 | 项 | 上游 | 本包（本机模式） | 本包（容器模式） |
 |---|---|---|---|
 | 执行环境 | Linux + conda | Windows + Git Bash | 共享镜像的 Linux 容器 |
+| 评分依赖 | 一份全局 `requirements.txt` | 不装（缺 `cv2` 等会 ImportError） | 镜像预装其中 25 种模块 |
 | 任务根目录 | `$REMOTE_REPO_PATH` 的父级 | 准备出来的任务目录 | `/task` |
 | 产物命名 | 只给 `output_dir`，由 agent 自己定文件名 | 索引固定 `expected_output`，指令里明确写出 | 同左 |
 | 仓库 | `code_base/` 与 `queries/` 同级 | 同样保持 `code_base/<Repo>`，只放已接入的仓库 | 同左 |
 | 技能条件 | 无 | `no-skill` / `with-skill` | 同左 |
 | prompt | 原样 | 原样保留，差异全部写在适配器追加段 | 同左 |
 
-容器模式与上游对齐的是**执行形态**：CPU、可联网、一个共享环境跑多题、评分脚本在环境内执行。
-上游用一份 conda 环境，这里用一份镜像；每个 trial 仍起独立容器，题目依赖由
-`install` / `python_packages` 在 setup 阶段装进容器，镜像本身不预装任务库。
+容器模式与上游对齐的是**执行形态与依赖来源**：CPU、可联网、一个共享环境跑多题、
+评分脚本在环境内执行。上游用一份 conda 环境（仓库根 `requirements.txt`，94 条逐行钉版本）
+跑全部 54 题，这里用一份镜像：**评分依赖预装进镜像**，**任务库仍由 `install` /
+`python_packages` 在 setup 阶段装**——后者不能预装，否则任务会退化成「调 PyPI 上的包」
+而不是「用仓库」。
 
 #### 容器模式怎么跑
 
@@ -191,11 +194,43 @@ python -m evaluation \
 `/task/.evaluation` 拼成反斜杠目录名，所以评分目录由适配器先 `mkdir -p` 建好再上传。
 这道绕过只影响复制动作，不改变容器内布局。
 
-实测（三题同批，`gpt-6-sol`，无技能）：01 / 02 / 03 分别 1.0 / 0.0 / 1.0，与本机模式完全一致
-（02 的 0 分是已知的上游真值缺陷，见第 8 节）。镜像已缓存时 environment 阶段 5.8–7.0 s、
-setup 16.5–19.9 s（含 19 MB 任务目录复制与 `pip install -e`）、agent 55–149 s、评分 6.1–6.9 s；
-`PDFPlumber_01` 的 `similarity` 为 100.00%，`import pdfplumber` 落到 `/task/code_base/PDFPlumber/pdfplumber`。
-首次构建镜像约 124 s，改 Dockerfile 后重建约 139 s，之后每个 trial 只付启动成本。
+#### 镜像里预装了什么（评分依赖）
+
+上游没有为每题声明依赖（`task_info.yaml` 只有 7 个字段，全是路径与产物约定），
+但仓库根有一份全局 `requirements.txt`（94 条，`setup.py` 的 `install_requires` 是同一份）。
+镜像按「评分脚本真正 import 到的那批」从这份清单取，版本照抄：
+
+| 层 | 内容 |
+|---|---|
+| 系统库 | `libgl1`、`libglib2.0-0`（opencv 的运行时依赖，缺了 `import cv2` 报 `libGL.so.1`）、`libsndfile1`、`ffmpeg` |
+| 第一层 | numpy 1.24.4 / pillow 10.4.0 / opencv-python 4.11.0.86 / scikit-image 0.24.0 / scipy 1.13.1 / pandas 2.2.3 / librosa 0.11.0 / soundfile / pydub / stegano / pypdf / jieba / tqdm / PyWavelets / Levenshtein / jiwer / mir_eval / requests / charset-normalizer |
+| 第二层 | torch 1.11.0+cpu、torchvision 0.12.0+cpu（从阿里云 pytorch-wheels 镜像取 `+cpu` 轮子） |
+| 第三层 | lpips 0.1.4、basicsr 1.4.2、invisible-watermark 0.2.0、`clip @ github.com/openai/CLIP`、tb-nightly |
+| 编译层 | pesq 0.0.4（只有 sdist） |
+
+三处与上游清单的偏离，都在 `Dockerfile` 里写明原因：
+
+1. **torch 换 CPU 轮子**：上游钉 `1.11.0+cu113`，但容器无 GPU，且该 wheel 只编译到 sm_86，
+   在 Blackwell（RTX 50 系）上反而跑不了；版本号不变，只换算力后端。上游清单里同时钉的
+   `nvidia-*-cu12` 与 cu113 自相矛盾，未采用。
+2. **tb-nightly 从官方 PyPI 装**：它是 `basicsr` 写死在 `install_requires` 里的依赖，
+   换稳定版 `tensorboard` 不能满足；而国内源不镜像 nightly（TUNA 上该版本不存在）。
+3. **补 `invisible-watermark`**：上游清单漏了这一项，`InvisibleWatermark_01` 需要它。
+
+构建末尾有一个 26 个模块的 `import` 探针，缺一个就让构建失败。这不是多余动作：
+上游有 4 题的 import 写在 `try/except` 里，缺依赖时不崩、只静默跳过某项检查
+（`AnimeGANv3_01/02` 的 `clip` 就是这样，缺了反而判得更松），只靠「跑起来没报错」发现不了。
+
+实测：镜像 2.63 GB；首次构建约 5 分钟（torch 层占 3.5 分钟），Dockerfile 不变时缓存命中 41 s。
+把上游 54 个 `test_script.py` 逐个用 `--help` 跑一遍（argparse 打印帮助后退出 0，只有 import
+失败才会非 0）：**53/54 通过**，唯一的 `SpeechBrain_03` 是脚本自身 `help` 字符串里的 `%` 格式符
+bug（`ValueError: unsupported format character ')'`），与依赖无关。
+
+实测（三题同批，`gpt-6-sol`，无技能）：01 / 02 / 03 分别 1.0 / 0.0 / 1.0，与预装依赖前、
+以及与本机模式都完全一致（02 的 0 分是已知的上游真值缺陷，见第 5 节）。镜像已缓存时
+environment 阶段 5.3–10.5 s、setup **13.9–14.3 s**（依赖已预装，只剩 19 MB 任务目录复制与
+`pip install -e`）、agent 48–169 s、评分 6.4–6.8 s；`PDFPlumber_01` 的 `similarity` 为 100.00%，
+`import pdfplumber` 落到 `/task/code_base/PDFPlumber/pdfplumber`。
 
 
 
@@ -257,6 +292,10 @@ uv run python -X utf8 -m evaluation `
 # 只跑指定任务（`--task` 覆盖 dataset.task_ids）
 uv run python -X utf8 -m evaluation ... --name "gtb-pdf02" --task PDFPlumber_02
 ```
+
+容器模式（镜像里预装了评分依赖）把 `--dataset` / `--environment` 换成 `gittaskbench-docker.toml`，
+其余参数不变，见 2.6 节。当前已接入的三题评分脚本只用标准库，两种模式分数一致；
+接图像/语音类题时必须走容器模式，本机模式缺 `cv2`、`torch` 等依赖会直接 ImportError。
 
 技能增益对照：把 `--dataset` 换成校准集或留出集，`--evaluation` 换成同时跑两种条件的配置。
 
@@ -413,10 +452,10 @@ python -m datasets.skillgen \
 - **多产物**：上游 5 题 `multi_output: true`（`DeScratch_02/03`、`PyPDF2_02`、`SpeechBrain_01/02`）。
   适配器支持「把整个产物目录取回」——`verifier_args` 只用 `{output_dir}` 时会自动切目录模式，
   但指令里的产物约定仍是单个文件名，接入前要把 `expected_output` 写成该目录下的路径。
-- **评分脚本的依赖不会自动安装**：`setup` 只装 `install` 与 `python_packages`，`evaluate` 直接跑
-  `test_script.py`。上游 39/54 题的评分脚本 import numpy、PIL、cv2、torch 等，这些不会进容器，
-  接入前要么把它们加进 `python_packages`，要么在 `evaluate` 里另装。`PDFPlumber` 三题没暴露
-  这个问题，因为它们的评分脚本只用标准库加仓库本身。
+- **评分脚本的依赖已预装进镜像，但按题加载依赖仍不自动**：镜像里装的是上游
+  `requirements.txt` 中评分脚本真正用到的那 25 种模块（见 2.6 节），所以 `import cv2` 这类不再失败。
+  但**任务库**（`pdfplumber` 之类）仍由索引的 `install` / `python_packages` 在 setup 阶段装；
+  新接一个仓库时，若它引入清单外的评分依赖，要同步补进 `environment/Dockerfile`。
 - **依赖自相矛盾的仓库跑不了**：`AnimeGANv3` 要 `tensorflow-GPU==1.15.0`（只支持到 Python 3.7，
   而镜像与上游环境都是 3.10），`DeOldify` 同时要 `fastai==1.0.60`（只兼容 torch 1.x）与
   `torch>=2.2.0`。这不是 GPU 不足，换镜像也解决不了。
