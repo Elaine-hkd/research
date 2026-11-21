@@ -2,13 +2,14 @@
 
 本文件是「任务 1：分析数据集 → 写第一张实验表 → 跑基线」的交付物。所有数字直接取自 `logs/exp/**/results.jsonl`，未手工修饰；口径见文末。
 
-- 统计时间：2026-11-20（#1–#23 于 2026-11-19，#24–#36 于 2026-11-20 补入）
-- 登记 trial：36 条（3 个数据集 / 2 个 harness / 3 个模型）
-- 通过（reward = 1.0）：16 条
+- 统计时间：2026-11-21（#1–#23 于 2026-11-19，#24–#36 于 2026-11-20，#37–#39 于 2026-11-21 补入）
+- 登记 trial：39 条（3 个数据集 / 2 个 harness / 3 个模型）
+- 通过（reward = 1.0）：18 条
 - 其中 2 条是**重跑验证批次**（`skillsbench-retry`）：用来区分「偶发抖动」和「稳定缺陷」
 - **#24–#27 是 GitTaskBench 语义有效的 trial**：资源包已含 `code_base/PDFPlumber` 仓库快照。#9–#15 的资源包缺仓库快照，实际测的是「调 PyPI 上的库」，不能与上游结果比较（见 2 节末尾说明）
 - **#28–#33 是技能增益对照**：同一批任务各跑 `no-skill` 与 `with-skill`，技能由生成器读同一份仓库产出。结论是**负面结果**——三题里两题基线已满分、一题卡在判分缺陷，技能增益无法观测（见 3.1 节）
 - **#34–#36 是容器模式的链路验证**：同一批三题在 Linux 容器内跑通，结果与 #24–#27 的本机结论一致（1.0 / 0.0 / 1.0），用于确认「执行环境换了、评分链路不变」，不是技能对照
+- **#37–#39 是镜像预装评分依赖后的回归**：镜像里预装上游 `requirements.txt` 中评分脚本真正用到的那批（25 种模块），三题结果与 #34–#36 完全一致，setup 阶段从 16.5–19.9 s 降到 13.9–14.3 s（依赖已就位，只需 `pip install -e` 仓库）
 
 ## 1. 数据集概览
 
@@ -62,6 +63,9 @@
 | 34 | gittaskbench | gtb-docker-3tasks | PDFPlumber_01 | dsh | gpt-6-sol | completed | **1.0** | 6.9 | 55 | 6.1 |
 | 35 | gittaskbench | gtb-docker-3tasks | PDFPlumber_02 | dsh | gpt-6-sol | completed | 0.0 | 5.8 | 149 | 6.8 |
 | 36 | gittaskbench | gtb-docker-3tasks | PDFPlumber_03 | dsh | gpt-6-sol | completed | **1.0** | 7.0 | 82 | 6.9 |
+| 37 | gittaskbench | gtb-deps-3tasks | PDFPlumber_01 | dsh | gpt-6-sol | completed | **1.0** | 7.6 | 48 | 6.8 |
+| 38 | gittaskbench | gtb-deps-3tasks | PDFPlumber_02 | dsh | gpt-6-sol | completed | 0.0 | 5.3 | 169 | 6.5 |
+| 39 | gittaskbench | gtb-deps-3tasks | PDFPlumber_03 | dsh | gpt-6-sol | completed | **1.0** | 10.5 | 56 | 6.4 |
 
 **#9–#15 语义无效**：当时的资源包把 `code_base` 置为 `null`，`prepare_task` 只复制 `assets/`，`setup_environment` 又从 PyPI 装了同名 `pdfplumber`。agent 全程没读过任何仓库（`post-sync-smoke`：3 次 terminal、0 次 read_file，最终自述“使用工具 pdfplumber 0.11.10”），题面的“先读代码库 README”“严禁自行另写实现”无法执行。**所以那两条 `reward=1.0` 只能证明“会调库”，不能作为 GitTaskBench 基线**，保留在表里是为了记录接入过程。
 
@@ -80,10 +84,10 @@
 | 数据集 | trial | 通过 | reward=0 | error | 进入评分<sup>注1</sup> | 环境均值<sup>注2</sup> | agent 均值<sup>注2</sup> |
 |---|---|---|---|---|---|---|---|
 | SkillsBench | 8 | 4 | 1 | 3 | 5/8 | 407 s（8 次） | 389 s（7 次） |
-| GitTaskBench | 20 | 11 | 5 | 4 | 16/20 | 6.6 s（3 次，仅容器模式） | 80 s（20 次）<sup>注3</sup> |
+| GitTaskBench | 23 | 13 | 6 | 4 | 19/23 | 7.2 s（6 次，仅容器模式） | 81 s（23 次）<sup>注3</sup> |
 | email-demo | 8 | 1 | 6 | 1 | 7/8 | 本机执行，无此阶段 | 32 s（7 次） |
 
-<sup>注1</sup>「进入评分」= 有多少条 trial 拿到了 reward（非 `None`）。GitTaskBench 的前 4 条是**接入踩坑期**造成的：第一次跑通花了 4 次尝试（`--plan` 报错 → 401 → 工具通道失败 → 成功），稳定后单次只需 17 s。#24–#36 共 13 条全部进入评分，无一 error。
+<sup>注1</sup>「进入评分」= 有多少条 trial 拿到了 reward（非 `None`）。GitTaskBench 的前 4 条是**接入踩坑期**造成的：第一次跑通花了 4 次尝试（`--plan` 报错 → 401 → 工具通道失败 → 成功），稳定后单次只需 17 s。#24–#39 共 16 条全部进入评分，无一 error。
 
 <sup>注2</sup>均值只统计该阶段**实际执行过**的 trial，因此分母各不相同。例如第 20 行的 `weighted-gdp-calc` 在环境阶段就失败，没有产生 agent 耗时；重跑（第 22 行）才把这一格补上。
 
@@ -142,6 +146,10 @@
 9. **天花板效应会让技能实验白跑。** #28–#33 里三题中有两题（`01`、`03`）在 `no-skill` 下已经满分，`with-skill` 再怎样也只能打平。**做「技能是否有用」的对照，必须先筛掉基线已饱和的题**，否则跑出来的全是 0 delta，且无法判断是技能无效还是任务太简单。筛选标准应当前置：先跑 no-skill 基线，`reward=1.0` 的题直接进不了增益实验。
 10. **「给了技能」与「用了技能」是两件事，必须分开记录。** #29 提供了技能但 agent 只用了 2 次工具调用就交卷，**全程没读 `SKILL.md`**；#31 与 #33 则确实读了。若只看 `condition=with-skill` 就统计，会把「未使用」混进「使用后无效」。所以 `evaluate` 额外记录 `skill_catalog` 与 `skill_files_read`（从 tool-calls 里解析），**条件标签 ≠ 干预发生**。
 11. **换执行环境不改判分链路，也不改结论。** #34–#36 与 #24–#27 是同批题、同模型、同一条上游 `test_script.py`，唯一差别是本机 Git Bash 换成 Linux 容器：三题分数完全相同（1.0 / 0.0 / 1.0），`PDFPlumber_01` 的 `similarity` 都是 100%，agent 也都在容器内先读 README 再 grep 源码。代价是每 trial 多 16–20 s（19 MB 任务目录复制 + `pip install -e`）与一次性的镜像构建；换来的是 `fcntl`、WSL bash、`C:\workspace`、CRLF 行尾这些干扰全部消失——**第 4 节的 B、C、D' 三类失败因此可以被判定为接入噪声，而不是任务难度**。要验证这一点必须比对同一批题，只跑容器模式无法区分「环境变干净了」和「题目变简单了」。
+12. **上游没有每题依赖声明，但有一份全局清单，够用。** `config/<TASK>/task_info.yaml` 只有 7 个字段（全是路径与产物约定），没有任何环境信息；但仓库根有 `requirements.txt`（94 条，逐行钉版本），`setup.py` 的 `install_requires` 是同一份。上游用「一份 conda 环境跑 54 题」，所以天然不需要按题声明。实测对账：评分脚本 import 的 25 种模块里，这份清单覆盖 24 种，只漏 `invisible-watermark`（`InvisibleWatermark_01` 用）。**结论是照抄清单，而不是靠 import 名自动推断。**
+13. **靠 import 名自动装包会装错。** 同名陷阱实测：PyPI 上的 `clip` 是剪贴板命令行工具（AnimeGANv3 要的是 OpenAI CLIP，上游自己也是从 GitHub 装的）；`imWatermark` 是另一个人写的图像水印片段（真包叫 `invisible-watermark`）；`PIL` 是 2010 年的 1.1.6（Python 2）；`cv2` 在 PyPI 上根本不存在，必须映射到 `opencv-python`。自动推断会把失败的形态从「缺依赖」变成「装了个错的包，报一个和依赖无关的错」。
+14. **缺依赖有两种失败形态，其中一种制造假阳性。** 37 题有第三方依赖：33 题写在顶层（缺了脚本崩，但 `evaluate` 返回 `reward=0` 而不是 `error`，会混进「模型做错」）、2 题部分写在 `try` 里（`AnimeGANv3_01/02`，`except` 只 append 一句 comment，`result_flag` 不变，**缺了 clip 反而判得更松**）、2 题只写在 `try` 里（`Eparse_03`、`FunASR_02`）。所以镜像校验不能只看「跑起来没报错」，必须逐个 `import` 正向确认——#37–#39 的镜像就是按这个原则在构建期做了 26 个模块的 import 探针。
+15. **把依赖预装进镜像，代价一次性、收益每 trial。** 镜像从约 500 MB 涨到 2.63 GB，首次构建约 5 分钟（torch 1.11 CPU 轮子那一层占 3.5 分钟），之后缓存命中 41 s；setup 阶段由 16.5–19.9 s 降到 13.9–14.3 s（依赖已就位，只剩 `pip install -e` 仓库）。对同一个镜像重复跑题几乎没有边际成本，所以「提前把环境配好」比「每 trial 现装」更接近上游的共享环境形态。
 
 ## 6. 口径与限制
 
