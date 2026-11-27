@@ -1,0 +1,97 @@
+{
+  "evidence": "skillgenbench-asset-audit.md (2026-11-26)",
+  "pdf_writer": {
+    "name": "pypdfium2",
+    "version": "5.15.2"
+  },
+  "revision": "v1",
+  "schema_version": 1,
+  "source_files": {
+    "skill_evaluation/repo2skill/docling/Docling_gen01/context/input/Docling_gen01_input.html": {
+      "sha256": "1bf9729fa999dc40b3db9ea75337199f4ad461264489839d5aa9ee7f5c1da56a",
+      "size_bytes": 51132
+    },
+    "skill_evaluation/repo2skill/pypdf2/PyPDF2_gen01/context/input/PyPDF2_gen01_input.pdf": {
+      "sha256": "ac682f6d4c0763d2007d5c524393f00daaca214b9dc79789caffcb8caaf4b55b",
+      "size_bytes": 1247699
+    },
+    "skill_evaluation/repo2skill/soundfile/SoundFile_gen01/context/input/SoundFile_gen01_input.wav": {
+      "sha256": "348bdb49ed3b32cb6de522326420b8007497b73975ecdcbb715ba1255d6a052d",
+      "size_bytes": 8044
+    },
+    "skill_evaluation/repo2skill/soundfile/SoundFile_gen03/context/input/SoundFile_gen03_input.wav": {
+      "sha256": "2f367f46b701c582bf190f8ef60ef4fa2dd2069c5fbec555490418932ab1390f",
+      "size_bytes": 2044
+    }
+  },
+  "source_package": "C:/Users/31946/Desktop/Project/research/data/skillgenbench-noskill15-complete",
+  "tasks": {
+    "Docling_gen01": {
+      "action": "requires_new_input_and_rerun",
+      "artifacts": [],
+      "input_characters": 50000,
+      "reason": "Current HTML is truncated at 50000 Unicode characters; do not substitute model-generated or newly fetched pages, or an old PDF task.",
+      "source": "skill_evaluation/repo2skill/docling/Docling_gen01/context/input/Docling_gen01_input.html",
+      "status": "asset_invalid"
+    },
+    "PyPDF2_gen01": {
+      "action": "use_revision_reference",
+      "artifacts": [
+        {
+          "path": "groundtruth/PyPDF2_gen01/range.pdf",
+          "sha256": "00c1c1a5eaaadca74697363852e0d4b7fed09e3bbb4a1b1e21b5492e0a7caa77",
+          "size_bytes": 299359
+        }
+      ],
+      "pages_one_based": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rule": "Current context input only: one-based inclusive pages 8-15; zero-based range(7, 15). Copy page objects, no rasterization.",
+      "source": "skill_evaluation/repo2skill/pypdf2/PyPDF2_gen01/context/input/PyPDF2_gen01_input.pdf",
+      "source_page_count": 19,
+      "status": "repaired",
+      "validation": "pdfplumber: eight pages; per-page text, decoded content streams, MediaBox, CropBox and rotation equal source pages"
+    },
+    "SoundFile_gen01": {
+      "action": "requires_new_input_and_rerun",
+      "artifacts": [],
+      "input_properties": {
+        "channels": 2,
+        "frames": 2000,
+        "sample_rate": 44100,
+        "sample_width_bytes": 2
+      },
+      "reason": "Current audio ends before requested start frame 2205 (0.05s); no fabrication, looping, padding or restoration of short old input.",
+      "requested_end_frame": 6615,
+      "requested_start_frame": 2205,
+      "source": "skill_evaluation/repo2skill/soundfile/SoundFile_gen01/context/input/SoundFile_gen01_input.wav",
+      "status": "asset_invalid"
+    },
+    "SoundFile_gen03": {
+      "action": "use_revision_reference",
+      "artifacts": [
+        {
+          "path": "groundtruth/SoundFile_gen03/SoundFile_gen03_input.wav",
+          "sha256": "2f367f46b701c582bf190f8ef60ef4fa2dd2069c5fbec555490418932ab1390f",
+          "size_bytes": 2044
+        }
+      ],
+      "input_properties": {
+        "channels": 1,
+        "frames": 1000,
+        "sample_rate": 44100,
+        "sample_width_bytes": 2
+      },
+      "rule": "Exact byte copy of current task mono input; preserve encoding and all 1000 frames.",
+      "source": "skill_evaluation/repo2skill/soundfile/SoundFile_gen03/context/input/SoundFile_gen03_input.wav",
+      "status": "repaired"
+    }
+  }
+}

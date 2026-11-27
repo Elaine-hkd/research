@@ -1,0 +1,629 @@
+{
+  "revision": "local-skillgenbench-v1",
+  "upstream_revision": "4e23915c65f0f1e7c8bacea00feb33974d936ef9",
+  "scope": "Post-hoc diagnostic revision; not official leaderboard or unbiased held-out estimate",
+  "original_passed": 2,
+  "original_total": 15,
+  "original_pass_rate": 0.13333333333333333,
+  "status_counts": {
+    "unavailable": 1,
+    "original_pass": 2,
+    "asset_invalid": 2,
+    "needs_review": 4,
+    "passed": 6
+  },
+  "new_paid_calls": 0,
+  "original_inventory_unchanged": true,
+  "validator_code_sha256": {
+    "skillgenbench_regrade.py": "1aa346d10a3a94ff54db98922a2533d24ec6138fd8241ab99c85e80a4b6f99ed",
+    "skillgenbench_revision_assets.py": "047869f6984f6aa8bdaee71b50ed31b05a19b0531225233a469f86863bf4fbcd",
+    "skillgenbench_revision_formats.py": "b186900660bc699ff6cc212e3a5a3cdb56e3045a02c188319e7d76df10bc5ef3",
+    "skillgenbench_revision_video.py": "bd6a181cdf0cd079162f129d3abeea86b102d1fcdda37213e8590e98c9a0e5b3"
+  },
+  "decoder_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+  "limitations": [
+    "Artifact checks do not independently establish required library usage.",
+    "Unresolved and unavailable tasks have no revised numeric reward.",
+    "Docling_gen03 recovered snapshot lacks proof of final equality."
+  ],
+  "tasks": [
+    {
+      "task_id": "Crawl4AI_gen02",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-3x\\trials\\Crawl4AI_gen02__no-skill__001\\result.json",
+      "revised": {
+        "status": "unavailable",
+        "reason": "Size-only screenshot criterion withdrawn; actual screenshot was not retained",
+        "evidence": {}
+      },
+      "next_action": "rerun_required_after_screenshot_checker_validation",
+      "retained_outputs": {}
+    },
+    {
+      "task_id": "Crawl4AI_gen03",
+      "audit_label": "unchanged",
+      "original_reward": 1.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-3x\\trials\\Crawl4AI_gen03__no-skill__001\\result.json",
+      "revised": {
+        "status": "original_pass",
+        "reason": "Original successful score retained; artifact not independently regraded",
+        "evidence": {}
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {}
+    },
+    {
+      "task_id": "Docling_gen01",
+      "audit_label": "asset_invalid",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Docling_gen01__no-skill__001\\result.json",
+      "revised": {
+        "status": "asset_invalid",
+        "reason": "Current HTML is truncated at 50000 Unicode characters; do not substitute model-generated or newly fetched pages, or an old PDF task.",
+        "evidence": {}
+      },
+      "next_action": "requires_new_input_and_rerun",
+      "retained_outputs": {}
+    },
+    {
+      "task_id": "Docling_gen03",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Docling_gen03__no-skill__001\\result.json",
+      "revised": {
+        "status": "needs_review",
+        "reason": "Native Docling table structure and location provenance valid; final-output provenance unverified",
+        "evidence": {
+          "artifact": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Docling_gen03__no-skill__001\\generated-output\\tables_output.json",
+            "bytes": 6380170,
+            "sha256": "7ef779973c2499f7df2632c4a7c332734838ef594ed34d217426d2fef541358f"
+          },
+          "tables": 27,
+          "cells": 590,
+          "nonempty_cells": 590,
+          "merged_cells": 10,
+          "provenance": "table.prov + cell.bbox",
+          "errors": [],
+          "scope": "native structural validity only; extraction accuracy not established",
+          "retention_note": "Live snapshot recovered before cleanup; equality to final scored file not proven"
+        }
+      },
+      "next_action": "human_review_before_any_paid_rerun",
+      "retained_outputs": {
+        "tables_output.json": {
+          "sha256": "7ef779973c2499f7df2632c4a7c332734838ef594ed34d217426d2fef541358f",
+          "size_bytes": 6380170
+        }
+      }
+    },
+    {
+      "task_id": "MoviePy_gen02",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\MoviePy_gen02__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Source-relative fade and decoded audio checks passed",
+        "evidence": {
+          "source_duration": 33.67,
+          "output_duration": 33.67,
+          "source_dimensions": [
+            1920,
+            1080
+          ],
+          "output_dimensions": [
+            1920,
+            1080
+          ],
+          "protocol": "relative-fade-v1",
+          "video_samples": [
+            {
+              "time": 0.5,
+              "factor": 0.25,
+              "source_mean": 105.63990162037037,
+              "output_mean": 24.49898726851852,
+              "mae": 1.9258897569444444
+            },
+            {
+              "time": 1.0,
+              "factor": 0.5,
+              "source_mean": 104.05512152777777,
+              "output_mean": 50.370949074074076,
+              "mae": 1.7014612268518519
+            },
+            {
+              "time": 1.5,
+              "factor": 0.75,
+              "source_mean": 102.35749421296296,
+              "output_mean": 75.08333333333333,
+              "mae": 1.7676142939814814
+            },
+            {
+              "time": 2.0,
+              "factor": 1.0,
+              "source_mean": 105.4035011574074,
+              "output_mean": 103.82248263888889,
+              "mae": 1.6814236111111112
+            },
+            {
+              "time": 16.835,
+              "factor": 1.0,
+              "source_mean": 81.05295138888889,
+              "output_mean": 80.11791087962963,
+              "mae": 1.197193287037037
+            },
+            {
+              "time": 31.67,
+              "factor": 1.0,
+              "source_mean": 122.5206886574074,
+              "output_mean": 119.75347222222223,
+              "mae": 2.827980324074074
+            },
+            {
+              "time": 32.17,
+              "factor": 0.75,
+              "source_mean": 115.08449074074075,
+              "output_mean": 83.48350694444444,
+              "mae": 2.8658130787037037
+            },
+            {
+              "time": 32.67,
+              "factor": 0.5,
+              "source_mean": 121.0078125,
+              "output_mean": 57.458333333333336,
+              "mae": 3.0596064814814814
+            },
+            {
+              "time": 33.17,
+              "factor": 0.25,
+              "source_mean": 135.2763310185185,
+              "output_mean": 30.15205439814815,
+              "mae": 3.671875
+            }
+          ],
+          "audio_samples": [
+            {
+              "time": 0.5,
+              "source_rms": 0.030288528179421792,
+              "output_rms": 0.008646976674605823,
+              "expected_rms": 0.008329345249340994
+            },
+            {
+              "time": 1.0,
+              "source_rms": 0.02426340088193857,
+              "output_rms": 0.01253154382447287,
+              "expected_rms": 0.012738285463017751
+            },
+            {
+              "time": 16.835,
+              "source_rms": 0.05242816907426925,
+              "output_rms": 0.05263198421445162,
+              "expected_rms": 0.05242816907426925
+            },
+            {
+              "time": 32.67,
+              "source_rms": 0.01998284889597407,
+              "output_rms": 0.009472809467145146,
+              "expected_rms": 0.009491853225587711
+            },
+            {
+              "time": 33.17,
+              "source_rms": 0.017730902902783282,
+              "output_rms": 0.003920200872631202,
+              "expected_rms": 0.003989453153126264
+            }
+          ],
+          "source_fps": 29.98,
+          "output_fps": 29.97
+        }
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "faded_output.mp4": {
+          "sha256": "06f5bb5263799bafe84d5c64bf2af7ecd6edb417231cf160c0054e2d7b43c065",
+          "size_bytes": 51970700
+        }
+      }
+    },
+    {
+      "task_id": "MoviePy_gen04",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\MoviePy_gen04__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Source-relative fade and decoded audio checks passed",
+        "evidence": {
+          "source_duration": 14.99,
+          "output_duration": 14.99,
+          "source_dimensions": [
+            3840,
+            2160
+          ],
+          "output_dimensions": [
+            3840,
+            2160
+          ],
+          "protocol": "relative-fade-v1",
+          "video_samples": [
+            {
+              "time": 0.5,
+              "factor": 0.25,
+              "source_mean": 100.35575810185185,
+              "output_mean": 22.94950810185185,
+              "mae": 2.139720775462963
+            },
+            {
+              "time": 1.0,
+              "factor": 0.5,
+              "source_mean": 105.3152488425926,
+              "output_mean": 50.522280092592595,
+              "mae": 2.1378038194444446
+            },
+            {
+              "time": 1.5,
+              "factor": 0.75,
+              "source_mean": 102.78472222222223,
+              "output_mean": 74.66319444444444,
+              "mae": 2.427734375
+            },
+            {
+              "time": 2.0,
+              "factor": 1.0,
+              "source_mean": 95.86979166666667,
+              "output_mean": 93.66695601851852,
+              "mae": 2.205439814814815
+            },
+            {
+              "time": 7.495,
+              "factor": 1.0,
+              "source_mean": 126.78342013888889,
+              "output_mean": 124.62934027777777,
+              "mae": 2.158420138888889
+            },
+            {
+              "time": 12.99,
+              "factor": 1.0,
+              "source_mean": 95.45211226851852,
+              "output_mean": 91.79701967592592,
+              "mae": 3.6553819444444446
+            },
+            {
+              "time": 13.49,
+              "factor": 0.75,
+              "source_mean": 91.75911458333333,
+              "output_mean": 65.54470486111111,
+              "mae": 3.2750651041666665
+            },
+            {
+              "time": 13.99,
+              "factor": 0.5,
+              "source_mean": 97.64771412037037,
+              "output_mean": 45.44444444444444,
+              "mae": 3.379412615740741
+            },
+            {
+              "time": 14.49,
+              "factor": 0.25,
+              "source_mean": 102.82175925925925,
+              "output_mean": 22.63064236111111,
+              "mae": 3.0747974537037037
+            }
+          ],
+          "audio_samples": [
+            {
+              "time": 0.5,
+              "source_rms": 0.01957791141713385,
+              "output_rms": 0.01964121158062949,
+              "expected_rms": 0.01957791141713385
+            },
+            {
+              "time": 1.0,
+              "source_rms": 0.014676562539647223,
+              "output_rms": 0.014489442857316955,
+              "expected_rms": 0.014676562539647223
+            },
+            {
+              "time": 7.495,
+              "source_rms": 0.010886760715455527,
+              "output_rms": 0.010760308112074202,
+              "expected_rms": 0.010886760715455527
+            },
+            {
+              "time": 13.99,
+              "source_rms": 0.043639679946347175,
+              "output_rms": 0.04256666643996636,
+              "expected_rms": 0.043639679946347175
+            },
+            {
+              "time": 14.49,
+              "source_rms": 0.020457070164966326,
+              "output_rms": 0.020337608243469685,
+              "expected_rms": 0.020457070164966326
+            }
+          ],
+          "source_fps": 23.98,
+          "output_fps": 23.98
+        }
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "faded_output.mp4": {
+          "sha256": "565fe70092380fdc6623fff9a032e44c0147c85ed016beaff7c04f099aa87a3f",
+          "size_bytes": 45753356
+        }
+      }
+    },
+    {
+      "task_id": "NeuroKit_gen01",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\NeuroKit_gen01__no-skill__001\\result.json",
+      "revised": {
+        "status": "needs_review",
+        "reason": "PNG dimensions and logged subplot intent do not establish rendered structure or physiological correctness",
+        "evidence": {
+          "artifact": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\NeuroKit_gen01__no-skill__001\\generated-output\\eda_decomposition.png",
+            "bytes": 285770,
+            "sha256": "549f394f90fc37b75b6c4f1e4d1ef3a86765810beae447e30924dd36ab142089"
+          },
+          "width": 2267,
+          "height": 1817,
+          "height_width_ratio": 0.8014997794441994,
+          "ratio_used_for_scoring": false,
+          "subplot_calls": [
+            "plt.subplots(4, 1, figsize=(15, 12), sharex=True, gridspec_kw={'hspace': 0.28})",
+            "plt.subplots(4, 1, figsize=(15, 12), sharex=True, constrained_layout=True)"
+          ],
+          "tool_log": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\NeuroKit_gen01__no-skill__001\\agent\\tool-calls.jsonl",
+            "bytes": 131589,
+            "sha256": "849e33590c729eecb328ff3fcc929f379f6c75d0fb3b628ee76396e66c4f4fc7"
+          }
+        }
+      },
+      "next_action": "human_review_before_any_paid_rerun",
+      "retained_outputs": {
+        "eda_decomposition.png": {
+          "sha256": "549f394f90fc37b75b6c4f1e4d1ef3a86765810beae447e30924dd36ab142089",
+          "size_bytes": 285770
+        }
+      }
+    },
+    {
+      "task_id": "Remotion_gen01",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Remotion_gen01__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Valid WAV audio and explicit JSON waveform/envelope metadata",
+        "evidence": {
+          "artifact": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Remotion_gen01__no-skill__001\\generated-output\\output.wav",
+            "bytes": 66867734,
+            "sha256": "c34c8c01b01bc0dd95740cda0dff29dd48eb7b0b1d1a23fa926adae1d3ab2574"
+          },
+          "chunks": [
+            "fmt ",
+            "bext",
+            "LIST",
+            "LIST",
+            "data",
+            "wvfm",
+            "id3 ",
+            "iXML"
+          ],
+          "sample_rate": 44100,
+          "channels": 1,
+          "frames": 25653422,
+          "rms": 0.1734548628458467,
+          "waveform_candidates": [
+            {
+              "chunk": "wvfm",
+              "field": "waveform",
+              "points": 11634,
+              "valid": true
+            },
+            {
+              "chunk": "wvfm",
+              "field": "envelope",
+              "points": 11634,
+              "valid": true
+            }
+          ]
+        }
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "output.wav": {
+          "sha256": "c34c8c01b01bc0dd95740cda0dff29dd48eb7b0b1d1a23fa926adae1d3ab2574",
+          "size_bytes": 66867734
+        }
+      }
+    },
+    {
+      "task_id": "SoundFile_gen01",
+      "audit_label": "asset_invalid",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\SoundFile_gen01__no-skill__001\\result.json",
+      "revised": {
+        "status": "asset_invalid",
+        "reason": "Current audio ends before requested start frame 2205 (0.05s); no fabrication, looping, padding or restoration of short old input.",
+        "evidence": {}
+      },
+      "next_action": "requires_new_input_and_rerun",
+      "retained_outputs": {
+        "segment.wav": {
+          "sha256": "961014b96a1b8d275e1431e592f08447541aca38278b2a4cd6dba5b298fcf37b",
+          "size_bytes": 17684
+        }
+      }
+    },
+    {
+      "task_id": "SoundFile_gen03",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\SoundFile_gen03__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Lossless identity against this task input audio",
+        "evidence": {}
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "output.wav": {
+          "sha256": "2f367f46b701c582bf190f8ef60ef4fa2dd2069c5fbec555490418932ab1390f",
+          "size_bytes": 2044
+        }
+      }
+    },
+    {
+      "task_id": "PyPDF2_gen01",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\PyPDF2_gen01__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Compare current input pages 8–15: page count, geometry and text",
+        "evidence": {
+          "actual_pages": 8,
+          "reference_pages": 8
+        }
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "range.pdf": {
+          "sha256": "4905adc5c06330e601c030ac0ecd55de6ef3d727a138bfada9c6d86d77769de3",
+          "size_bytes": 300762
+        }
+      }
+    },
+    {
+      "task_id": "Trafilatura_gtb01",
+      "audit_label": "content_disputed",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Trafilatura_gtb01__no-skill__001\\result.json",
+      "revised": {
+        "status": "needs_review",
+        "reason": "Main-body inclusion / publisher-prefix and field comparison policy needs adjudication",
+        "evidence": {
+          "task_id": "Trafilatura_gtb01",
+          "semantic_normalization_applied": false,
+          "actual": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Trafilatura_gtb01__no-skill__001\\generated-output\\article_text.txt",
+            "bytes": 4764,
+            "sha256": "06e49610ffa8275ba8e0d7011d1091ee13022b83eccb13ec784f64c8c677578b",
+            "characters": 4702
+          },
+          "reference": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb01\\context\\groundtruth\\Trafilatura_01\\gt.txt",
+            "bytes": 5648,
+            "sha256": "fefa51292b9177ef8c1e0769c1d9f9496743777601f0f6653eb0fe425662445b",
+            "characters": 5581
+          },
+          "exact_equal": false,
+          "whitespace_tokens_equal": false
+        }
+      },
+      "next_action": "human_review_before_any_paid_rerun",
+      "retained_outputs": {
+        "article_text.txt": {
+          "sha256": "06e49610ffa8275ba8e0d7011d1091ee13022b83eccb13ec784f64c8c677578b",
+          "size_bytes": 4764
+        }
+      }
+    },
+    {
+      "task_id": "Trafilatura_gtb03",
+      "audit_label": "content_disputed",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Trafilatura_gtb03__no-skill__001\\result.json",
+      "revised": {
+        "status": "needs_review",
+        "reason": "Main-body inclusion / publisher-prefix and field comparison policy needs adjudication",
+        "evidence": {
+          "task_id": "Trafilatura_gtb03",
+          "semantic_normalization_applied": false,
+          "actual": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\Trafilatura_gtb03__no-skill__001\\generated-output\\metadata.txt",
+            "bytes": 135,
+            "sha256": "6ae25fdd9ee14e437e8506433b546bffc1f1a52c246814a1f193aa8832920fbb",
+            "characters": 103
+          },
+          "reference": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb03\\context\\groundtruth\\Trafilatura_03\\gt.txt",
+            "bytes": 121,
+            "sha256": "e42097be0519bc96efdfa8c7317bce96ad00fb0b305a92c56ebadbdaf6109331",
+            "characters": 97
+          },
+          "exact_equal": false,
+          "whitespace_tokens_equal": false
+        }
+      },
+      "next_action": "human_review_before_any_paid_rerun",
+      "retained_outputs": {
+        "metadata.txt": {
+          "sha256": "6ae25fdd9ee14e437e8506433b546bffc1f1a52c246814a1f193aa8832920fbb",
+          "size_bytes": 135
+        }
+      }
+    },
+    {
+      "task_id": "PDFPlumber_gtb01",
+      "audit_label": "unchanged",
+      "original_reward": 1.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\PDFPlumber_gtb01__no-skill__001\\result.json",
+      "revised": {
+        "status": "original_pass",
+        "reason": "Original successful score retained; artifact not independently regraded",
+        "evidence": {}
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "first_page_text.txt": {
+          "sha256": "0ae4f8e314542ed81ec86b53a7913403b6c62c68b883fe4ea75fd9f326ae43d8",
+          "size_bytes": 4140
+        }
+      }
+    },
+    {
+      "task_id": "PDFPlumber_gtb02",
+      "audit_label": "checker_incompatible",
+      "original_reward": 0.0,
+      "original_result": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\PDFPlumber_gtb02__no-skill__001\\result.json",
+      "revised": {
+        "status": "passed",
+        "reason": "Exact CSV cell equality ignoring completely empty rows",
+        "evidence": {
+          "actual": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\logs\\exp\\skillgenbench\\dsh\\deepseek-flash\\skillgenbench-noskill15-flash-1x\\trials\\PDFPlumber_gtb02__no-skill__001\\generated-output\\pdf_tables.csv",
+            "bytes": 8604,
+            "sha256": "9e877283a5761c1f1cfe67b362ecff7dd3ee03e419f06f6bba80c91e7ce8595e",
+            "rows": 80,
+            "nonempty_rows": 80,
+            "ignored_empty_rows": 0
+          },
+          "reference": {
+            "path": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pdfplumber\\PDFPlumber_gtb02\\context\\groundtruth\\PDFPlumber_02\\gt.csv",
+            "bytes": 8526,
+            "sha256": "7f831ac46a357c8ad27c0ac3104ca1395eb0d40b0c2b9b11ef38732ec8a7286f",
+            "rows": 82,
+            "nonempty_rows": 80,
+            "ignored_empty_rows": 2
+          }
+        }
+      },
+      "next_action": "no_paid_rerun_needed_for_retained_artifact",
+      "retained_outputs": {
+        "pdf_tables.csv": {
+          "sha256": "9e877283a5761c1f1cfe67b362ecff7dd3ee03e419f06f6bba80c91e7ce8595e",
+          "size_bytes": 8604
+        }
+      }
+    }
+  ]
+}

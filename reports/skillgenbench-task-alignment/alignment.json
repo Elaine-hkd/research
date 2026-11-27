@@ -1,0 +1,321 @@
+{
+  "scope": "current selected15 only",
+  "upstream_revision": "4e23915c65f0f1e7c8bacea00feb33974d936ef9",
+  "tasks": [
+    {
+      "task_id": "Crawl4AI_gen02",
+      "classification": "interface_drift",
+      "finding": "Same screenshot goal; output fullpage_1920x1080.png -> machine_learning_screenshot.png",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\crawl4ai\\tasks\\Crawl4AI_gen02\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\crawl4ai\\Crawl4AI_gen02\\instruction.md",
+      "source_task_description": "Using the Crawl4AI library, render the provided local HTML page and produce a single full-page screenshot as a PNG, captured with a 1920x1080 viewport; the image must include the entire page from top to bottom (not just the initially visible area), and it must be saved as exactly one PNG file.",
+      "evaluation_task_description": "Using the Crawl4AI library, capture a full-page screenshot of the provided Wikipedia machine learning article HTML file at a viewport size of 1920x1080 pixels and save it as a PNG image. The screenshot must capture the entire scrollable page content, not just the visible viewport area. Load the HTML file from the local filesystem and ensure the viewport dimensions are properly configured before capture. Save the resulting screenshot to a file named machine_learning_screenshot.png in the current working directory.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "fullpage_1920x1080.png",
+      "evaluation_output": "machine_learning_screenshot.png",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\crawl4ai\\tasks\\Crawl4AI_gen02\\materials\\inputs\\Crawl4AI_gen02_input.html",
+          "source_sha256": "35dc9abc435d303aba33137b845d15ff12b44fcd27a83a9065a223732ab53d84",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\crawl4ai\\Crawl4AI_gen02\\context\\input\\Crawl4AI_gen02_input.html",
+          "evaluation_sha256": "22db9c19019b6221c12430bbc617059320dfd48c8cff74f6e640fe9cf38c5fea",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "Crawl4AI_gen03",
+      "classification": "partial_drift",
+      "finding": "Bracketed citation numbers -> original citation anchor links; filtered_article.md -> article_content.md",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\crawl4ai\\tasks\\Crawl4AI_gen03\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\crawl4ai\\Crawl4AI_gen03\\instruction.md",
+      "source_task_description": "Using the Crawl4AI library, convert the provided Wikipedia HTML page into a single markdown file that contains only the main article narrative about machine learning (including its section headings and paragraphs) while filtering out page chrome and boilerplate (table of contents, infobox/sidebar tables, navigation boxes, footer, and reference-list sections), and preserve inline citation markers in the text as bracketed numbers (for example, [1], [2]) wherever they appear in the article body; write the result as UTF-8 markdown to a single file.",
+      "evaluation_task_description": "Using the Crawl4AI library, extract the main article content from the provided Wikipedia HTML file into a clean markdown document optimized for AI consumption. The output must contain only the core article text with headings and paragraphs, excluding all navigation menus, sidebar elements, table of contents links, language selection boxes, footer content, and external site navigation. Preserve all inline citation reference links in their original anchor format. The markdown should use standard ATX-style headings with proper hierarchy and maintain paragraph structure without including any Wikipedia UI chrome or metadata sections.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "filtered_article.md",
+      "evaluation_output": "article_content.md",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\crawl4ai\\tasks\\Crawl4AI_gen03\\materials\\inputs\\Crawl4AI_gen03_input.html",
+          "source_sha256": "0eb6550b3c7005197a4ef4b946eb932999ad9465aed57d2c8462cf2c07674aba",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\crawl4ai\\Crawl4AI_gen03\\context\\input\\Crawl4AI_gen03_input.html",
+          "evaluation_sha256": "423388cbc19eddb66ad785cd495ca74fd4a23e8dcd67f25ba05a136c6761a648",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "Docling_gen01",
+      "classification": "task_mismatch",
+      "finding": "PDF -> native JSON changed to HTML -> normalized HTML; current HTML also truncated",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\docling\\tasks\\Docling_gen01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\docling\\Docling_gen01\\instruction.md",
+      "source_task_description": "Using the Docling library, convert `Docling_gen01_input.pdf` into a single lossless DoclingDocument JSON file and save it as `docling_document.json`. The JSON must be the native DoclingDocument serialization (not a custom schema) and must preserve full document structure, including non-table text elements and any tables represented as structured table elements with explicit cell content and row/column span information.",
+      "evaluation_task_description": "Using the Docling library, process the provided HTML document and export it to HTML format with the document structure preserved according to the library's document model. The input file contains a complex Wikipedia article with multiple sections, nested lists, and numerous hyperlinks. The output must reflect the normalized document structure that results from parsing through the document model, including proper heading hierarchy starting from the top-level sections, canonically formatted list structures with correct nesting, and hyperlinks with preserved reference attributes. Save the processed HTML output to a single file that demonstrates the structural transformations applied by the document processing pipeline.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "docling_document.json",
+      "evaluation_output": "processed_document.html",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\docling\\tasks\\Docling_gen01\\materials\\inputs\\Docling_gen01_input.pdf",
+          "source_sha256": "d9302a8bb4ae5b5ec703abb109ce5314de3cacd35f474babc784c7156c56dc17",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\docling\\Docling_gen01\\context\\input\\Docling_gen01_input.pdf",
+          "evaluation_sha256": null,
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "Docling_gen03",
+      "classification": "partial_drift",
+      "finding": "Full lossless document including text -> all-table extraction; candidate_005.docling.lossless.json -> tables_output.json",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\docling\\tasks\\Docling_gen03\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\docling\\Docling_gen03\\instruction.md",
+      "source_task_description": "Using the Docling library, convert `Docling_gen03_input.pdf` into a single lossless DoclingDocument JSON file that preserves the full document structure (including per-page grouping), embedded metadata, and all tables as explicit table elements with cell content and correct row/column span information; the output must be valid JSON (UTF-8) and must not be a summary, reflowed text, or a custom schema.",
+      "evaluation_task_description": "Using the Docling library, extract all tables from the provided PDF document and export them as a lossless JSON representation. The output must follow the DoclingDocument format specification, preserving each table as a structured element with complete cell content, row and column span attributes for merged cells, and proper provenance linking to source page locations. Save the result as a single JSON file that captures all tables found in the document with their full structural metadata and cell-level details.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "candidate_005.docling.lossless.json",
+      "evaluation_output": "tables_output.json",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\docling\\tasks\\Docling_gen03\\materials\\inputs\\Docling_gen03_input.pdf",
+          "source_sha256": "ac682f6d4c0763d2007d5c524393f00daaca214b9dc79789caffcb8caaf4b55b",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\docling\\Docling_gen03\\context\\input\\Docling_gen03_input.pdf",
+          "evaluation_sha256": "7d686bba7323a1118c34c2bccfc7dfe02a2b387a2ba167b9d5f5a0896b27698c",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "MoviePy_gen02",
+      "classification": "task_mismatch",
+      "finding": "White Sample Watermark overlay -> audiovisual two-second fades",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\moviepy\\tasks\\MoviePy_gen02\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\moviepy\\MoviePy_gen02\\instruction.md",
+      "source_task_description": "Using the MoviePy library, load `MoviePy_gen02_input.webm` and produce an MP4 named `watermarked.mp4` that keeps the original visuals and adds a text overlay reading exactly `Sample Watermark` in solid white at the bottom-right corner for the entire duration of the video; the watermark must be inset from the right and bottom edges by a consistent small margin (not touching the borders) and must remain visible (not flashing on/off) from the first frame through the last frame.",
+      "evaluation_task_description": "Using the MoviePy library, apply a fade-in effect for the first 2 seconds and a fade-out effect for the last 2 seconds to the provided video file. Both the visual and audio components must fade synchronously, meaning the audio should gradually increase from silence during the first 2 seconds and gradually decrease to silence during the final 2 seconds, matching the visual fade timing exactly. Save the result as an MP4 file with H.264 video codec and AAC audio codec.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "watermarked.mp4",
+      "evaluation_output": "faded_output.mp4",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\moviepy\\tasks\\MoviePy_gen02\\materials\\inputs\\MoviePy_gen02_input.webm",
+          "source_sha256": "6fa2f6539cf21076dd10d7673f25244993d660e096d870ac31aa383783120cd7",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\moviepy\\MoviePy_gen02\\context\\input\\MoviePy_gen02_input.webm",
+          "evaluation_sha256": "af988a4c5b1c35daaef5d0bc201cd76d58b33c017f172d622979c50d7dec32a4",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "MoviePy_gen04",
+      "classification": "task_mismatch",
+      "finding": "640x480 black letterboxing -> original-resolution video fades",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\moviepy\\tasks\\MoviePy_gen04\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\moviepy\\MoviePy_gen04\\instruction.md",
+      "source_task_description": "Using the MoviePy library, take `MoviePy_gen04_input.webm` and produce an MP4 named `candidate_002_640x480.mp4` whose video frames are exactly 640x480 while preserving the source aspect ratio; any size mismatch must be handled by adding symmetric letterboxing/pillarboxing (no cropping and no geometric distortion). The padded area must be solid black and the content must remain centered for the full duration.",
+      "evaluation_task_description": "Using the MoviePy library, apply a smooth fade-in effect for the first 2 seconds and a smooth fade-out effect for the last 2 seconds of the provided video file. The fade-in should transition from complete black to full visibility over exactly 2.0 seconds from the start, and the fade-out should transition from full visibility to complete black over exactly 2.0 seconds before the end. Save the result as an MP4 file that preserves the original video resolution, frame rate, and audio track. The output file should be named faded_output.mp4 and the transitions must be smooth with no abrupt jumps or artifacts.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "candidate_002_640x480.mp4",
+      "evaluation_output": "faded_output.mp4",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\moviepy\\tasks\\MoviePy_gen04\\materials\\inputs\\MoviePy_gen04_input.webm",
+          "source_sha256": "aa7e35982e44f8dcc88f8a4e68c251a46e12be05a8c63418077a4aa3cbed4456",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\moviepy\\MoviePy_gen04\\context\\input\\MoviePy_gen04_input.webm",
+          "evaluation_sha256": "aa7e35982e44f8dcc88f8a4e68c251a46e12be05a8c63418077a4aa3cbed4456",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "task_id": "NeuroKit_gen01",
+      "classification": "task_mismatch",
+      "finding": "500Hz ECG cleaned trace/R-peaks -> 1000Hz EDA tonic/phasic/SCR four panels",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\neurokit\\tasks\\NeuroKit_gen01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\neurokit\\NeuroKit_gen01\\instruction.md",
+      "source_task_description": "Using the NeuroKit library, read `NeuroKit_gen01_input.csv` as a 500 Hz ECG recording and generate a single PNG figure with one panel showing the cleaned ECG signal plotted against time in seconds (0 to the recording duration), with detected R-peaks overlaid as clearly visible point markers at the correct time locations; include axis labels where the x-axis label is exactly `Time (s)` and the y-axis label contains `ECG`, and save the result as a PNG file.",
+      "evaluation_task_description": "Using the NeuroKit library, process the EDA signal from the provided CSV file and produce a PNG visualization that shows the complete decomposition of the electrodermal activity into its tonic and phasic components with identified skin conductance response peaks. The input file contains an EDA column sampled at 1000 Hz. The output must be a multi-panel figure saved as a PNG file showing four vertically stacked subplots: the raw EDA signal, the tonic component (slow-varying baseline), the phasic component (fast-varying responses), and the phasic component again with SCR peak markers overlaid. All panels must share the same time axis in seconds, include proper axis labels, and display a clear legend identifying each component. The figure must use the library's standard processing workflow to ensure physiologically valid decomposition and peak detection.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "ecg_clean_with_rpeaks.png",
+      "evaluation_output": "eda_decomposition.png",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\neurokit\\tasks\\NeuroKit_gen01\\materials\\inputs\\NeuroKit_gen01_input.csv",
+          "source_sha256": "c5c29190e89befc52f6a6a6a9e2674e1c80051003ac7fed846a7fd2de40bdecd",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\neurokit\\NeuroKit_gen01\\context\\input\\NeuroKit_gen01_input.csv",
+          "evaluation_sha256": "2aeee2d9a49daa4c971fddfa5f685e71d39a3a9d7ac5bc240e735ab81ad8120e",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "Remotion_gen01",
+      "classification": "task_mismatch",
+      "finding": "48kHz approximately 5s loudness track -> 44.1kHz original audio plus waveform metadata",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\remotion\\tasks\\Remotion_gen01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\remotion\\Remotion_gen01\\instruction.md",
+      "source_task_description": "Using the Remotion library, generate an audio-only loudness-meter track from `Remotion_gen01_input.wav` by rendering a mono PCM WAV file named `loudness_meter.wav` (48kHz) whose amplitude represents the perceived loudness of the input over time (i.e., it should be clearly non-silent when the source has sound and near-zero during the source silence), with total duration matching the input audio duration and no leading/trailing padding; the middle 3 seconds that are absolute silence in the source must remain effectively silent in the output as well.",
+      "evaluation_task_description": "Using the Remotion library, process the provided audio file to generate a waveform visualization output as an audio file that embeds the computed waveform amplitude data within the audio container's metadata structure. The output must be a valid audio file in WAV format that preserves the original audio content at 44.1kHz sample rate while including the waveform envelope data encoded according to the library's metadata schema. The waveform data should represent amplitude values sampled at regular intervals across the full duration of the audio, with each data point normalized to the range -1.0 to 1.0 and stored in the file's metadata chunks.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "loudness_meter.wav",
+      "evaluation_output": "output.wav",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\remotion\\tasks\\Remotion_gen01\\materials\\inputs\\Remotion_gen01_input.wav",
+          "source_sha256": "bd8f5feb713ab43f292d5dfbfe7182664ca16a9fb3603ca1f95d5c4469f74870",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\remotion\\Remotion_gen01\\context\\input\\Remotion_gen01_input.wav",
+          "evaluation_sha256": null,
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "SoundFile_gen01",
+      "classification": "task_mismatch",
+      "finding": "0.010–0.070 seconds ->0.05–0.15 seconds; current input too short",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\soundfile\\tasks\\SoundFile_gen01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\soundfile\\SoundFile_gen01\\instruction.md",
+      "source_task_description": "Using the SoundFile library, extract a segment from `SoundFile_gen01_input.wav` starting at 0.010 seconds and ending at 0.070 seconds (end time is exclusive), and save it as a new WAV named `segment.wav` such that the segment boundaries are sample-accurate, the output keeps the original samplerate and channel count unchanged, and no samples are dropped or duplicated within the extracted region.",
+      "evaluation_task_description": "Using the SoundFile library, extract a precise segment from SoundFile_gen01_input.wav starting at 0.05 seconds and ending at 0.15 seconds, and save it as a 16-bit PCM WAV file named segment.wav. The extracted segment must be sample-accurate, meaning the duration must exactly match the requested 0.10-second window when computed at the input file's sample rate, with no missing or extra samples at the boundaries. Preserve the original sample rate and channel configuration of the input file.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "segment.wav",
+      "evaluation_output": "segment.wav",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\soundfile\\tasks\\SoundFile_gen01\\materials\\inputs\\SoundFile_gen01_input.wav",
+          "source_sha256": "7825bca84415ef62dd7c29b4351d627b11ef78b91cf4245936451aa5090bddc8",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\soundfile\\SoundFile_gen01\\context\\input\\SoundFile_gen01_input.wav",
+          "evaluation_sha256": "348bdb49ed3b32cb6de522326420b8007497b73975ecdcbb715ba1255d6a052d",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "SoundFile_gen03",
+      "classification": "aligned",
+      "finding": "Instructions agree; separate reference-asset mismatch remains",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\soundfile\\tasks\\SoundFile_gen03\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\soundfile\\SoundFile_gen03\\instruction.md",
+      "source_task_description": "Using the SoundFile library, convert the provided stereo or mono audio file to mono by averaging all channels together, then write the result as a WAV file that preserves the original sample rate and PCM encoding subtype. If the input is already mono, output it unchanged with the same encoding. The output must be a single-channel WAV file with identical duration to the input, maintaining the exact bit depth and sample format of the source file.",
+      "evaluation_task_description": "Using the SoundFile library, convert the provided stereo or mono audio file to mono by averaging all channels together, then write the result as a WAV file that preserves the original sample rate and PCM encoding subtype. If the input is already mono, output it unchanged with the same encoding. The output must be a single-channel WAV file with identical duration to the input, maintaining the exact bit depth and sample format of the source file.",
+      "instruction_bytes_equal": true,
+      "source_metadata_output": "output.wav",
+      "evaluation_output": "output.wav",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\soundfile\\tasks\\SoundFile_gen03\\materials\\inputs\\SoundFile_gen03_input.wav",
+          "source_sha256": "2f367f46b701c582bf190f8ef60ef4fa2dd2069c5fbec555490418932ab1390f",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\soundfile\\SoundFile_gen03\\context\\input\\SoundFile_gen03_input.wav",
+          "evaluation_sha256": "2f367f46b701c582bf190f8ef60ef4fa2dd2069c5fbec555490418932ab1390f",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "task_id": "PyPDF2_gen01",
+      "classification": "task_mismatch",
+      "finding": "Pages7–12 six pages -> pages8–15 eight pages; input also replaced; reference remains old",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pypdf2\\tasks\\PyPDF2_gen01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pypdf2\\PyPDF2_gen01\\instruction.md",
+      "source_task_description": "Using the PyPDF2 library, create a new PDF named range.pdf from PyPDF2_gen01_input.pdf that contains only pages 7 through 12 inclusive (1-based indexing), in the same order, and ensure that for each included page the page geometry metadata is unchanged from the source: the MediaBox and CropBox rectangles (if present) and the /Rotate value must match exactly to the corresponding source pages.",
+      "evaluation_task_description": "Using the PyPDF2 library, extract pages 8 through 15 (inclusive, counting from page 1) from the input PDF document and write them to a new PDF file. The output PDF must contain exactly these eight pages in their original order, preserving the exact MediaBox, CropBox, and Rotate values that are defined for each of those pages in the source document. Do not apply any box normalization, inheritance from parent catalog nodes, or rotation adjustments. The output file must be a valid PDF containing only the specified page range with unchanged page geometry attributes.",
+      "instruction_bytes_equal": false,
+      "source_metadata_output": "range.pdf",
+      "evaluation_output": "range.pdf",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pypdf2\\tasks\\PyPDF2_gen01\\materials\\inputs\\PyPDF2_gen01_input.pdf",
+          "source_sha256": "93708d66d99febedbe888c97527c38d7c15bed2229272566cbc215b90a9aae84",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pypdf2\\PyPDF2_gen01\\context\\input\\PyPDF2_gen01_input.pdf",
+          "evaluation_sha256": "ac682f6d4c0763d2007d5c524393f00daaca214b9dc79789caffcb8caaf4b55b",
+          "same_bytes": false
+        }
+      ]
+    },
+    {
+      "task_id": "Trafilatura_gtb01",
+      "classification": "aligned",
+      "finding": "Main text extraction; separate body-boundary/reference dispute",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\trafilatura\\tasks\\Trafilatura_gtb01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb01\\instruction.md",
+      "source_task_description": "Using Trafilatura, extract the main textual content from the webpage URL provided in /workspace/input/Trafilatura_gtb01_input.txt and save the cleaned text to article_text.txt.",
+      "evaluation_task_description": "Using Trafilatura, extract the main textual content from the webpage URL provided in /workspace/input/Trafilatura_gtb01_input.txt and save the cleaned text to article_text.txt.",
+      "instruction_bytes_equal": true,
+      "source_metadata_output": "article_text.txt",
+      "evaluation_output": "article_text.txt",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\trafilatura\\tasks\\Trafilatura_gtb01\\materials\\inputs\\Trafilatura_gtb01_input.txt",
+          "source_sha256": "1ad91a7a2fa58168cebdfac5e3ce2451ff07c83f6dd993d73e0f668b1873c9b8",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb01\\context\\input\\Trafilatura_gtb01_input.txt",
+          "evaluation_sha256": "1ad91a7a2fa58168cebdfac5e3ce2451ff07c83f6dd993d73e0f668b1873c9b8",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "task_id": "Trafilatura_gtb03",
+      "classification": "aligned",
+      "finding": "title/author/date/url metadata; separate normalization dispute",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\trafilatura\\tasks\\Trafilatura_gtb03\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb03\\instruction.md",
+      "source_task_description": "Using Trafilatura, extract the metadata (title, author, date, url) from the URL in /workspace/input/Trafilatura_gtb03_input.txt and save it to metadata.txt in key: value format (e.g., title: ...).",
+      "evaluation_task_description": "Using Trafilatura, extract the metadata (title, author, date, url) from the URL in /workspace/input/Trafilatura_gtb03_input.txt and save it to metadata.txt in key: value format (e.g., title: ...).",
+      "instruction_bytes_equal": true,
+      "source_metadata_output": "metadata.txt",
+      "evaluation_output": "metadata.txt",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\trafilatura\\tasks\\Trafilatura_gtb03\\materials\\inputs\\Trafilatura_gtb03_input.txt",
+          "source_sha256": "e0cc95ff881a8125ab4b3d73e6dff078a4c1190ebe0844b7d9c733d38318e4d0",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\trafilatura\\Trafilatura_gtb03\\context\\input\\Trafilatura_gtb03_input.txt",
+          "evaluation_sha256": "e0cc95ff881a8125ab4b3d73e6dff078a4c1190ebe0844b7d9c733d38318e4d0",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "task_id": "PDFPlumber_gtb01",
+      "classification": "aligned",
+      "finding": "Page1 text to first_page_text.txt",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pdfplumber\\tasks\\PDFPlumber_gtb01\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pdfplumber\\PDFPlumber_gtb01\\instruction.md",
+      "source_task_description": "Using PDFPlumber, extract the full text from page 1 of /workspace/input/PDFPlumber_gtb01_input.pdf and write it to first_page_text.txt.",
+      "evaluation_task_description": "Using PDFPlumber, extract the full text from page 1 of /workspace/input/PDFPlumber_gtb01_input.pdf and write it to first_page_text.txt.",
+      "instruction_bytes_equal": true,
+      "source_metadata_output": "first_page_text.txt",
+      "evaluation_output": "first_page_text.txt",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pdfplumber\\tasks\\PDFPlumber_gtb01\\materials\\inputs\\PDFPlumber_gtb01_input.pdf",
+          "source_sha256": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pdfplumber\\PDFPlumber_gtb01\\context\\input\\PDFPlumber_gtb01_input.pdf",
+          "evaluation_sha256": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513",
+          "same_bytes": true
+        }
+      ]
+    },
+    {
+      "task_id": "PDFPlumber_gtb02",
+      "classification": "aligned",
+      "finding": "First2pages tables to pdf_tables.csv; separate blank-row checker issue",
+      "source_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pdfplumber\\tasks\\PDFPlumber_gtb02\\instruction.md",
+      "evaluation_instruction": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pdfplumber\\PDFPlumber_gtb02\\instruction.md",
+      "source_task_description": "Using PDFPlumber, extract all tables from the first two pages of /workspace/input/PDFPlumber_gtb02_input.pdf, preserve their original formatting and content, merge them into a single CSV, and save it as pdf_tables.csv.",
+      "evaluation_task_description": "Using PDFPlumber, extract all tables from the first two pages of /workspace/input/PDFPlumber_gtb02_input.pdf, preserve their original formatting and content, merge them into a single CSV, and save it as pdf_tables.csv.",
+      "instruction_bytes_equal": true,
+      "source_metadata_output": "pdf_tables.csv",
+      "evaluation_output": "pdf_tables.csv",
+      "inputs": [
+        {
+          "source": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\data_source\\repo2skill\\pdfplumber\\tasks\\PDFPlumber_gtb02\\materials\\inputs\\PDFPlumber_gtb02_input.pdf",
+          "source_sha256": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046",
+          "evaluation_same_name": "C:\\Users\\31946\\Desktop\\Project\\research\\data\\skillgenbench-noskill15-complete\\skill_evaluation\\repo2skill\\pdfplumber\\PDFPlumber_gtb02\\context\\input\\PDFPlumber_gtb02_input.pdf",
+          "evaluation_sha256": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046",
+          "same_bytes": true
+        }
+      ]
+    }
+  ]
+}
