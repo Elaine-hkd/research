@@ -1,0 +1,6 @@
+[dataset]
+package = "../../data/gittaskbench-withskill10"
+sandbox = "docker"
+loader = "datasets.gittaskbench_experiment:load_tasks"
+prepare = "datasets.gittaskbench_experiment:prepare_task"
+setup = "datasets.gittaskbench_experiment:setup_environment"
