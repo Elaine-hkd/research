@@ -69,6 +69,55 @@ def _score(score: Score) -> None:
     json.dumps(score.metrics, allow_nan=False)
 
 
+def _task_identity(task) -> dict:
+    metadata = task.metadata
+    return {
+        "original_task_id": metadata.get("original_task_id", task.id),
+        "repo_slug": metadata.get("repo_slug"),
+        "skill_id": metadata.get("skill_id"),
+    }
+
+
+def _freeze_candidate(locks: dict, identity: dict, catalog: list[dict],
+                      metadata_hash=None) -> dict:
+    """Freeze opt-in candidate catalogs; ordinary datasets remain unrestricted."""
+    hashes = {entry.get("skill_id", entry.get("name")): entry["sha256"]
+              for entry in catalog if entry.get("sha256") is not None}
+    candidate = identity.get("skill_id")
+    if candidate is None:
+        return hashes
+    candidates = [(candidate, metadata_hash)] if metadata_hash is not None else []
+    candidates.extend(hashes.items())
+    for skill_id, digest in candidates:
+        if skill_id is None or not isinstance(digest, str) or not digest:
+            raise ValueError("Candidate skill hash must be a nonempty string")
+        key = json.dumps([identity.get("repo_slug"), skill_id], ensure_ascii=False)
+        if key in locks and locks[key] != digest:
+            raise ValueError(f"Candidate skill hash changed: {skill_id} ({identity.get('repo_slug')})")
+        locks[key] = digest
+    return hashes
+
+
+def _candidate_locks(output: Path, tasks, *, resume: bool) -> dict:
+    """Reconcile all saved attempts before resume can archive or skip any trial."""
+    path = output / "candidate-lock.json"
+    locks = json.loads(path.read_text(encoding="utf-8")) if resume and path.exists() else {}
+    if not isinstance(locks, dict):
+        raise ValueError("Candidate lock must be a JSON object")
+    if resume:
+        known = {task.id: _task_identity(task) for task in tasks}
+        for base in ("trials", "attempts", "ignored_trials"):
+            for info_path in sorted((output / base).rglob("task-info.json")):
+                info = json.loads(info_path.read_text(encoding="utf-8"))
+                identity = {**known.get(info.get("task_id"), {}),
+                            **{key: info[key] for key in ("original_task_id", "repo_slug", "skill_id")
+                               if key in info}}
+                _freeze_candidate(locks, identity, info.get("skill_catalog", []), info.get("skill_sha256"))
+    for task in tasks:
+        _freeze_candidate(locks, _task_identity(task), [], task.metadata.get("skill_sha256"))
+    return locks
+
+
 async def run_evaluation(config: dict, *, tasks=None, prepare_task=None,
                          setup_environment=None, run_agent=None, evaluate=None,
                          create_environment=None, resume: bool = False) -> Path:
@@ -95,16 +144,29 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
     output = experiment_directory(config)
     dataset = config["dataset"]
     tasks, previous_manifest, rows = load_run(config, resume=resume, tasks=tasks)
+    candidate_locks = _candidate_locks(output, tasks, resume=resume)
+    task_by_id = {task.id: task for task in tasks}
+    for row in rows.values():
+        task = task_by_id[row["task_id"]]
+        for key, value in _task_identity(task).items():
+            if key in row and row[key] != value:
+                raise ValueError(f"Resumed trial metadata changed: {row['trial_id']}, {key}")
+            row[key] = value
+        if row["condition"] in {"with-skill", "no-skill"}:
+            row["condition_label"] = {"with-skill": "BASELINE", "no-skill": "CONTROL"}[row["condition"]]
+        row.setdefault("skill_sha256", task.metadata.get("skill_sha256"))
+        row.setdefault("skill_hashes", {})
     conditions, repeats = config["conditions"], config["repeats"]
     entries = list(iter_trials(tasks, conditions, repeats))
     total = len(entries)
     skipped = sum(skip_trial(row) for row in rows.values())
     print(f"实验目录：{output}\n计划试验数：{total}，跳过：{skipped}，待运行：{total - skipped}", flush=True)
     if resume and skipped == total:
+        write_json(output / "candidate-lock.json", candidate_locks)
         apply_task_exclusions(config, previous_manifest, tasks)
         # 修复结果已落盘、但汇总尚未来得及更新就退出的情况，无需模型凭据。
         write_results(output / "results.jsonl", list(rows.values()))
-        write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats))
+        write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats, task_definitions=tasks))
         previous_manifest.update(status=_experiment_status(rows, total), recorded_trials=total)
         write_json(output / "manifest.json", previous_manifest)
         print("没有需要重跑的试验；已完成项和 agent 超时项的记录保持原样。", flush=True)
@@ -162,12 +224,14 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
             "versions": _versions(), "planned_trials": total,
             "tasks": [asdict(task) for task in tasks], "components": components,
         }
+    write_json(output / "candidate-lock.json", candidate_locks)
+    manifest["original_task_count"] = len({_task_identity(task)["original_task_id"] for task in tasks})
     experiment_id = manifest["experiment_id"]
     manifest["status"] = "running"
     write_json(output / "manifest.json", manifest)
     # 从各试验结果重建索引，恢复中断写入并去除以往的重复记录。
     write_results(output / "results.jsonl", list(rows.values()))
-    write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats))
+    write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats, task_definitions=tasks))
 
     try:
         for trial_number, (task, condition, repeat, trial_id) in enumerate(entries, 1):
@@ -186,7 +250,9 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
             started = time.monotonic()
             row = {
                 "schema_version": 1, "trial_id": trial_id,
-                "task_id": task.id, "condition": condition, "repeat": repeat,
+                "task_id": task.id, **_task_identity(task),
+                "skill_sha256": task.metadata.get("skill_sha256"), "skill_hashes": {},
+                "condition": condition, "repeat": repeat,
                 "model": config["model"]["model"], "started_at": _local_time(),
                 "dataset_index": dataset["index"],
                 "agent_runner": manifest["components"]["agent"],
@@ -197,6 +263,8 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
                     "prepare", "environment", "setup", "agent", "evaluate", "cleanup",
                 )),
             }
+            if condition in {"with-skill", "no-skill"}:
+                row["condition_label"] = {"with-skill": "BASELINE", "no-skill": "CONTROL"}[condition]
             write_json(result_path, row)
             rows[trial_id] = redact(row, secret)
             stage, environment = "prepare", None
@@ -207,8 +275,16 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
                     prepared = prepare_task(task, trial_dir / "task", condition)
                     if not isinstance(prepared, PreparedTask):
                         raise TypeError("数据集准备函数必须返回 evaluation.PreparedTask")
+                    row["skill_hashes"] = _freeze_candidate(
+                        candidate_locks, _task_identity(task), prepared.skill_catalog,
+                        task.metadata.get("skill_sha256"),
+                    )
+                    if row["skill_id"] in row["skill_hashes"]:
+                        row["skill_sha256"] = row["skill_hashes"][row["skill_id"]]
+                    write_json(output / "candidate-lock.json", candidate_locks)
                     write_json(trial_dir / "task-info.json", {
-                        "task_id": task.id, "source": task.source,
+                        "task_id": task.id, "source": task.source, **_task_identity(task),
+                        "skill_sha256": row["skill_sha256"], "skill_hashes": row["skill_hashes"],
                         "skill_catalog": prepared.skill_catalog,
                     })
 
@@ -246,8 +322,10 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
                         skill_catalog=prepared.skill_catalog,
                         metadata={
                             "experiment_id": experiment_id, "experiment_name": config["name"],
-                            "trial_id": trial_id, "task_id": task.id,
+                            "trial_id": trial_id, "task_id": task.id, **_task_identity(task),
+                            "skill_sha256": row["skill_sha256"], "skill_hashes": row["skill_hashes"],
                             "condition": condition, "repeat": repeat,
+                            **({"condition_label": row["condition_label"]} if "condition_label" in row else {}),
                         },
                     )
                     row["agent"] = asdict(agent_result)
@@ -299,7 +377,7 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
                 write_json(result_path, safe_row)
                 rows[trial_id] = safe_row
                 write_results(output / "results.jsonl", list(rows.values()))
-                write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats))
+                write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats, task_definitions=tasks))
                 status_text = {"completed": "已完成", "cancelled": "已取消", "error": "错误"}[row["status"]]
                 print(f"  {trial_id}：{status_text}，奖励={row['reward']}", flush=True)
                 if cleanup_interrupt is not None:
@@ -311,6 +389,6 @@ async def _run_trials(config, *, tasks, prepare_task, setup_environment,
         manifest["status"] = _experiment_status(rows, total)
         write_json(output / "manifest.json", manifest)
         write_results(output / "results.jsonl", list(rows.values()))
-        write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats))
+        write_json(output / "summary.json", summarize(list(rows.values()), conditions, len(tasks), repeats, task_definitions=tasks))
         print(f"结果已保存：{output}", flush=True)
     return output

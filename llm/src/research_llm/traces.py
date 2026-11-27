@@ -44,7 +44,8 @@ def import_traces(recorder: UsageRecorder, paths, *, model: str, api_key_env: st
 
     # 只接受实验归属字段，避免把正文或凭据从调用方 metadata 带入账本。
     metadata = {key: value for key, value in (metadata or {}).items()
-                if key in {"experiment_id", "experiment_name", "trial_id", "task_id", "condition", "repeat"}}
+                if key in {"experiment_id", "experiment_name", "trial_id", "task_id", "condition", "repeat",
+                           "original_task_id", "repo_slug", "skill_id", "skill_sha256", "skill_hashes"}}
     for path in paths:
         with path.open(encoding="utf-8") as stream:
             if start_offsets is not None:
