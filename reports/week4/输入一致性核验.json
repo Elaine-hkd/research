@@ -1,0 +1,65 @@
+[
+  {
+    "task": "PDFPlumber_01",
+    "path": "assets\\PDFPlumber_01\\PDFPlumber_01_input.pdf",
+    "bytes": 30255,
+    "sha256": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513",
+    "before_after_equal": true
+  },
+  {
+    "task": "PDFPlumber_03",
+    "path": "assets\\PDFPlumber_03\\PDFPlumber_03_input.pdf",
+    "bytes": 1826244,
+    "sha256": "39e9d5e5876c0fc833fdc01e84019a0f5d2f74a203cf99070d359ac20603de45",
+    "before_after_equal": true
+  },
+  {
+    "task": "PyPDF2_01",
+    "path": "assets\\PyPDF2_01\\PyPDF2_01_input.pdf",
+    "bytes": 30255,
+    "sha256": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513",
+    "before_after_equal": true
+  },
+  {
+    "task": "Stegano_01",
+    "path": "assets\\Stegano_01\\Stegano_01_input.png",
+    "bytes": 4029986,
+    "sha256": "48a42c8a9111e0e1a1443f4f4021c9ff9c79d933bd94a88f22952d6730eae2b3",
+    "before_after_equal": true
+  },
+  {
+    "task": "Stegano_02",
+    "path": "assets\\Stegano_02\\Stegano_02_input.png",
+    "bytes": 4112223,
+    "sha256": "140fecc1d437ccba82c228db9dabb8f5d4fbc35066cf2c2660c6dc0b326188c4",
+    "before_after_equal": true
+  },
+  {
+    "task": "Stegano_03",
+    "path": "assets\\Stegano_03\\Stegano_03_input.png",
+    "bytes": 4029986,
+    "sha256": "48a42c8a9111e0e1a1443f4f4021c9ff9c79d933bd94a88f22952d6730eae2b3",
+    "before_after_equal": true
+  },
+  {
+    "task": "InvisibleWatermark_01",
+    "path": "assets\\InvisibleWatermark_01\\InvisibleWatermark_01_input.png",
+    "bytes": 4029986,
+    "sha256": "48a42c8a9111e0e1a1443f4f4021c9ff9c79d933bd94a88f22952d6730eae2b3",
+    "before_after_equal": true
+  },
+  {
+    "task": "InvisibleWatermark_02",
+    "path": "assets\\InvisibleWatermark_02\\InvisibleWatermark_02_input.png",
+    "bytes": 4562917,
+    "sha256": "186c8b8a808b5ca5c8a074df14eee33d818f0072e02eb151ea1d087b503bf31c",
+    "before_after_equal": true
+  },
+  {
+    "task": "Scrapy_01",
+    "path": "assets\\Scrapy_01\\Scrapy_01_input.txt",
+    "bytes": 38,
+    "sha256": "9fa4e8850ce345fdae0f21687a6940d087858fb6be36d66df22b093637ae219f",
+    "before_after_equal": true
+  }
+]
