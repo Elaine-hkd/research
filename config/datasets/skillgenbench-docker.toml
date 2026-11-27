@@ -1,0 +1,7 @@
+[dataset]
+# First run datasets.skillgenbench_import to create this standard package.
+package = "../../data/skillgenbench"
+sandbox = "docker"
+loader = "datasets.skillgenbench:load_tasks"
+prepare = "datasets.skillgenbench:prepare_task"
+setup = "datasets.skillgenbench:setup_environment"

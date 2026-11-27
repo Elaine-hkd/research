@@ -1,0 +1,9 @@
+# BASELINE = with skill; CONTROL = without skill.
+# Each index row identifies an original task and one frozen skill candidate.
+output_dir = "../../logs/exp"
+conditions = ["with-skill", "no-skill"]
+repeats = 1
+pass_threshold = 1.0
+
+[evaluator]
+function = "datasets.skillgenbench:evaluate"

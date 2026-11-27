@@ -32,3 +32,8 @@ config/dsh/sessions/
 !/data/gittaskbench/skills/
 # 镜像定义是资源包的一部分：缺了它容器模式无法重建，体积只有几 KB。
 !/data/gittaskbench/environment/
+# Keep only the SkillGenBench rebuild instructions and local light template in Git.
+!/data/skillgenbench/
+/data/skillgenbench/*
+!/data/skillgenbench/README.md
+!/data/skillgenbench/environment/

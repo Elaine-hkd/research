@@ -1,0 +1,4 @@
+[environment]
+factory = "datasets.skillgenbench:create_environment"
+sandbox = "docker"
+default_timeout = 600

@@ -1,0 +1,8 @@
+# Each task executes once; prior completed repetitions remain supplementary.
+output_dir = "../../logs/exp"
+conditions = ["no-skill"]
+repeats = 1
+pass_threshold = 1.0
+
+[evaluator]
+function = "datasets.skillgenbench:evaluate"

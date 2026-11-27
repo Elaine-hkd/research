@@ -1,0 +1,7 @@
+# Alternative selection: retain only tasks with published verifier inputs/references.
+[dataset]
+package = "../../data/skillgenbench-noskill15-complete"
+sandbox = "docker"
+loader = "datasets.skillgenbench:load_tasks"
+prepare = "datasets.skillgenbench:prepare_task"
+setup = "datasets.skillgenbench:setup_environment"

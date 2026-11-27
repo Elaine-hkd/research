@@ -1,0 +1,6 @@
+[dataset]
+package = "../../data/skillgenbench-noskill15"
+sandbox = "docker"
+loader = "datasets.skillgenbench:load_tasks"
+prepare = "datasets.skillgenbench:prepare_task"
+setup = "datasets.skillgenbench:setup_environment"

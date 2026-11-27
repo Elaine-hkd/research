@@ -7,6 +7,10 @@
 识别资源包，实验配置通过 `dataset.package` 显式选择目录。资源包可以单独搬动，
 也可以放在仓库之外；资源路径必须相对包根目录，不能引用包外文件或链接。
 
+以下是主框架已有的资源包；新增的 SkillGenBench 适配、下载命令、
+容器约束和评分隔离说明见 [SkillGenBench 资源包](../data/skillgenbench/README.md)。
+已保存输出的独立版本化重评见 [SkillGenBench 本地修订 v1](SKILLGENBENCH_REVISION.md)。
+
 目前的两个包是：
 
 | 资源包 | 任务格式 | 内容 |
